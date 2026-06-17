@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Test App</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background: #f4f4f8;
+  }
+  button {
+    font-size: 1.5rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 12px;
+    background: #4f46e5;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  }
+  button:hover { background: #4338ca; }
+  #message {
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    color: #333;
+    min-height: 1.5em;
+  }
+</style>
+</head>
+<body>
+  <button id="btn">Click me</button>
+  <div id="message"></div>
+  <script>
+    const messages = [
+      "Hello!",
+      "Nice click.",
+      "Try again?",
+      "You're on a roll.",
+      "One more time!"
+    ];
+    let i = 0;
+    document.getElementById("btn").addEventListener("click", () => {
+      document.getElementById("message").textContent = messages[i % messages.length];
+      i++;
+    });
+  </script>
+</body>
+</html>
